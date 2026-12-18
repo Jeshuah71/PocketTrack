@@ -9,6 +9,72 @@
 <h1>PocketTrack</h1>
 <p>Track your expenses and manage your budget.</p>
 
+<h2>Add Expense</h2>
+
+@* Submit the form to OnPostAdd() *@
+<form method="post" asp-page-handler="Add">
+
+    @* Display validation errors *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    @* Receive the expense description *@
+    <div class="mb-3">
+        <label asp-for="NewExpense.Description"></label>
+        <input asp-for="NewExpense.Description"
+               class="form-control"
+               placeholder="Enter expense description"
+               required />
+    </div>
+
+    @* Receive the expense amount *@
+    <div class="mb-3">
+        <label asp-for="NewExpense.Amount"></label>
+        <input asp-for="NewExpense.Amount"
+               class="form-control"
+               type="number"
+               step="0.01"
+               min="0.01"
+               required />
+    </div>
+
+    @* Select an expense category *@
+    <div class="mb-3">
+        <label asp-for="NewExpense.Category"></label>
+
+        <select asp-for="NewExpense.Category"
+                class="form-select"
+                required>
+            <option value="">Select a category</option>
+            <option>Groceries</option>
+            <option>Entertainment</option>
+            <option>Transportation</option>
+            <option>Food</option>
+            <option>Education</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    @* Receive the purchase date *@
+    <div class="mb-3">
+        <label asp-for="NewExpense.Date"></label>
+        <input asp-for="NewExpense.Date"
+               type="date"
+               class="form-control"
+               required />
+    </div>
+
+    @* Submit the expense *@
+    <button type="submit" class="btn btn-success">
+        Add Expense
+    </button>
+
+</form>
+
+<hr />
+
+
+
+
 <h2>Recent Expenses</h2>
 
 @* Display the total number of expenses *@
