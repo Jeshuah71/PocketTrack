@@ -23,6 +23,9 @@ public class IndexModel : PageModel
     [BindProperty]
     public Expense NewExpense { get; set; } = new();
 
+    // Start after the two sample expense IDs
+    private static int nextId = 3;
+
     // Execute when the user visits the page
     public void OnGet()
     {
@@ -46,7 +49,37 @@ public class IndexModel : PageModel
                 Amount = 45.50m,
                 Category = "Groceries"
             });
-            
+
         }
+    }
+
+    // Handle the Add Expense form submission
+    public IActionResult OnPostAdd()
+    {
+        // Stop if the submitted data is invalid
+        if(!ModelState.IsValid)
+        {
+            return Page();
+        }
+
+        // Validate the expense amount
+        if (NewExpense.Amount <= 0)
+        {
+            ModelState.AddModelError(
+                "NewExpense.Amount",
+                "Amount must be greater than zero."
+            );
+
+            return Page();
+        }
+
+        // Assign a unique ID and increment the counter
+        NewExpense.Id = nextId++;
+
+        // Add the new expense to our list
+        expenses.Add(NewExpense);
+
+        // Reload the page to prevent duplicate submissions on refresh
+        return RedirectToPage();
     }
 }
