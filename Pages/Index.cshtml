@@ -1,10 +1,47 @@
 ﻿@page
 @model IndexModel
+
 @{
-    ViewData["Title"] = "Home page";
+    // Set the browser tab title
+    ViewData["Title"] = "PocketTrack";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>PocketTrack</h1>
+<p>Track your expenses and manage your budget.</p>
+
+<h2>Recent Expenses</h2>
+
+@* Display the total number of expenses *@
+<p>Total expenses: @Model.Expenses.Count</p>
+
+<table class="table">
+
+    @* Define the table headers *@
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @* Loop through every expense in our list *@
+        @foreach (var expense in Model.Expenses)
+        {
+            @* Create one row for each expense *@
+            <tr>
+                <td>@expense.Id</td>
+                <td>@expense.Description</td>
+                <td>@expense.Category</td>
+                <td>$@expense.Amount.ToString("0.00")</td>
+                <td>@expense.Date.ToString("MM/dd/yyyy")</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
