@@ -90,6 +90,7 @@
             <th>Category</th>
             <th>Amount</th>
             <th>Date</th>
+            <th>Actions</th>
         </tr>
     </thead>
 
@@ -105,6 +106,19 @@
                 <td>@expense.Category</td>
                 <td>$@expense.Amount.ToString("0.00")</td>
                 <td>@expense.Date.ToString("MM/dd/yyyy")</td>
+                <td>
+                    @* Send a POST request to OnPostDelete *@
+                    <form method="post" asp-page-handler="Delete">
+
+                        @* Send the selected expense ID  *@
+                        <input  type="hidden" name="id" value="@expense.Id"/>
+
+                        @* Submit the delete request *@
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Delete
+                        </button>
+                    </form>
+                </td>
             </tr>
         }
 

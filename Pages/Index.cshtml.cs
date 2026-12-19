@@ -24,33 +24,11 @@ public class IndexModel : PageModel
     public Expense NewExpense { get; set; } = new();
 
     // Start after the two sample expense IDs
-    private static int nextId = 3;
+    private static int nextId = 1;
 
     // Execute when the user visits the page
     public void OnGet()
     {
-        // Add sample data only if the list is empty
-        if (expenses.Count == 0)
-        {
-            // Create and add the first expense
-            expenses.Add(new Expense
-            {
-                Id = 1,
-                Description = "Spotify",
-                Amount = 12.99m,
-                Category = "Entertainment"
-            });
-
-            // Create and add the second expense
-            expenses.Add(new Expense
-            {
-                Id = 2,
-                Description = "Walmart",
-                Amount = 45.50m,
-                Category = "Groceries"
-            });
-
-        }
     }
 
     // Handle the Add Expense form submission
@@ -80,6 +58,23 @@ public class IndexModel : PageModel
         expenses.Add(NewExpense);
 
         // Reload the page to prevent duplicate submissions on refresh
+        return RedirectToPage();
+    }
+
+    // Handle the Delete button submission
+    public IActionResult OnPostDelete(int id)
+    {
+        // Find the expense with the matching ID
+        var expense = expenses.FirstOrDefault(e => e.Id == id);
+
+        // Check if the expense exists
+        if (expense != null)
+        {
+            // Remove the expense from the list
+            expenses.Remove(expense);
+        }
+
+        // Reload the page with the updated list
         return RedirectToPage();
     }
 }
